@@ -4,8 +4,8 @@ import AddStaffModal from "./AddStaffModal";
 export default function StaffList() {
   const [showModal, setShowModal] = useState(false);
 
-  // Mock Staff Data (backend connect karne ke baad replace kar dena)
-  const staff = [
+  // Mock Staff Data
+  const [staff, setStaff] = useState([
     {
       id: 1,
       name: "Riya Patel",
@@ -14,6 +14,7 @@ export default function StaffList() {
       email: "riya@gmail.com",
       experience: "2",
       gender: "Female",
+      centers: ["City Hospital", "Heart Center"],
     },
     {
       id: 2,
@@ -23,11 +24,12 @@ export default function StaffList() {
       email: "rahul@gmail.com",
       experience: "3",
       gender: "Male",
+      centers: ["Ortho Center"],
     },
-  ];
+  ]);
 
   return (
-    <div className="container p-4">
+    <div className="p-4">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h3 className="fw-bold">Staff List</h3>
 
@@ -50,6 +52,7 @@ export default function StaffList() {
                 <th>Phone</th>
                 <th>Email</th>
                 <th>Experience</th>
+                <th>Centers</th>
               </tr>
             </thead>
 
@@ -63,12 +66,19 @@ export default function StaffList() {
                   <td>{s.phone}</td>
                   <td>{s.email}</td>
                   <td>{s.experience} Years</td>
+                  <td>
+                    {s.centers.map((c) => (
+                      <span key={c} className="badge bg-info text-dark me-1">
+                        {c}
+                      </span>
+                    ))}
+                  </td>
                 </tr>
               ))}
 
               {staff.length === 0 && (
                 <tr>
-                  <td colSpan="7" className="text-center text-muted">
+                  <td colSpan="8" className="text-center text-muted">
                     No staff available
                   </td>
                 </tr>
@@ -79,7 +89,13 @@ export default function StaffList() {
       </div>
 
       {/* Add Staff Modal */}
-      <AddStaffModal show={showModal} onClose={() => setShowModal(false)} />
+      <AddStaffModal
+        show={showModal}
+        onClose={() => setShowModal(false)}
+        onSave={(newStaff) =>
+          setStaff([...staff, { id: staff.length + 1, ...newStaff }])
+        }
+      />
     </div>
   );
 }

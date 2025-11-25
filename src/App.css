@@ -262,11 +262,11 @@ select.form-input {
 /* maindashbord end */
 /* navbar start */
 .navbar {
-  height: 85px;
+  height: 60px;
   border-bottom: 1px solid #949494;
   position: fixed;
   z-index: 5;
-  background-color: white;
+   background-color: rgb(196, 194, 233);
   width: 100%;
 }
 
@@ -357,7 +357,7 @@ select.form-input {
 /* right-side-content start*/
 .right-side-content {
   width: 100%;
-  margin-top: 85px;
+  margin-top: 55px;
   padding-left: 230px;
   background-color: #f2f2f2;
   height: 668px;
@@ -372,7 +372,7 @@ select.form-input {
   }
   .right-side-content {
   width: 100%;
-  margin-top: 85px;
+  margin-top: 50px;
   padding-left: 0px;
   /* background-color: #f2f2f2; */
   height: 668px;
@@ -949,6 +949,7 @@ select.form-input {
     flex-direction: column;
     display: contents;
   }
+  
 }
 
 @media (max-width: 480px) {
@@ -973,6 +974,7 @@ select.form-input {
     font-size: 12px;
     padding: 8px 10px;
   }
+  
 }
 
 /* renewalnoti */
@@ -997,7 +999,12 @@ select.form-input {
   }
   .brand-title .short-text {
     display: inline;
-    font-size: 40px;
+    font-size: 30px;
     margin-top: 15px;
   }
+  
 }
+
+
+/* App.css */
+

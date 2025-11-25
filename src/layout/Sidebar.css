@@ -1,11 +1,11 @@
 .sidebar-container {
   width: 230px;
-  background-color: white;
-  height: 89vh;
+  background-color: rgb(196, 194, 233);
+  height: 100vh;
   overflow-y: auto;
   transition: width 0.3s ease;
-  margin-top: 85px;
-  z-index: 1;
+  margin-top: 56px;
+  z-index: 10;
   position: fixed;
 }
 
@@ -43,7 +43,7 @@
   align-items: center;
   padding: 10px;
   text-decoration: none;
-  color: #578E7E;
+  color: #222524;
   cursor: pointer;
   transition: background 0.3s ease;
 }
@@ -94,8 +94,13 @@
   transform: rotate(360deg);
 }
 .menu-item.active .menu-link {
-  background-color: #578E7E; /* Highlight active menu item */
+   background-color: #6d6767; /* Highlight active menu item */
   color: white; /* Active text color */
+  border-radius: 12px;
+}
+.menu-link:hover {
+  background-color: #aeaeae;
+  color: rgb(50, 48, 48);
   border-radius: 12px;
 }
 .sidebar-container.collapsed .submenu .submenu-item i{

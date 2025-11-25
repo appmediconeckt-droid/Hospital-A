@@ -24,7 +24,7 @@ export default function AdminDashboard() {
   const staffAvailable = totalStaff - staffOnLeave;
 
   return (
-    <div className="container py-4">
+    <div className="p-4 py-4">
       <h2 className="fw-bold mb-3">Admin Dashboard</h2>
       <p className="text-muted">Center staff & doctors availability overview</p>
 

@@ -4,69 +4,74 @@ import { Link } from "react-router-dom";
 const Navbar = ({ toggleSidebar }) => {
   return (
     <>
-      <nav className="navbar navbar-light" style={{position:"fixed"}}>
-        <div className="container-fluid nav-conte">
-          <div className="nav-content">
-            <div className="nav-bran">
+      <nav
+        className="navbar  shadow-sm"
+        style={{
+          position: "fixed",
+          width: "100%",
+          top: 0,
+          zIndex: 1000,
+          
+        }}
+      >
+        <div className="container-fluid d-flex justify-content-between align-items-center">
 
-              {/* RESPONSIVE BRAND TEXT */}
-              <h1 className="brand-title fw-bold">
-                <span className="full-text">Mediconeckt</span>
-                <span className="short-text">M</span>
-              </h1>
+          {/* Left Section */}
+          <div className="d-flex align-items-center">
 
-              <div className="nav-taggle-icon" onClick={toggleSidebar}>
-                <a href="#">
-                  <i className="fa fa-bars" aria-hidden="true"></i>
-                </a>
-              </div>
-            </div>
+            {/* Brand Text */}
+            <h1 className="brand-title fw-bold m-0">
+              <span className="full-text">Mediconeckt</span>
+              <span className="short-text">M</span>
+            </h1>
 
-            <div className="nav-main-icon">
-              <a className="bell-icon" href="#">
-                <i className="fa-regular fa-bell"></i>
-              </a>
-
-              <div className="dropdown profile-elemen">
-                <div
-                  className="me-2 fw-bold p-1 rounded-4 profile d-flex align-items-center"
-                  style={{ cursor: "pointer" }}
-                  data-bs-toggle="dropdown"
-                  aria-expanded="false"
-                >
-                  <div className="profile-element">
-                    <div className="avatar online">
-                      <i className="fa-solid user-icon fa-circle-user"></i>
-                      <span className="text-dark ms-2"></span>
-                    </div>
-                  </div>
-                </div>
-
-                <ul className="dropdown-menu dropdown-menu-end">
-                  <li>
-                    <Link className="dropdown-item" to="/">
-                      Update Profile
-                    </Link>
-                  </li>
-                  <li>
-                    <Link className="dropdown-item" to="/changepassword">
-                      Change Password
-                    </Link>
-                  </li>
-                  <li>
-                    <hr className="dropdown-divider" />
-                  </li>
-                  <li>
-                    <Link className="dropdown-item" to="/">
-                      Logout
-                    </Link>
-                  </li>
-                </ul>
-
-              </div>
+            {/* Hamburger Icon */}
+            <div className="ms-3 " onClick={toggleSidebar} style={{ cursor: "pointer" }}>
+              <i className="fa fa-bars fs-3"></i>
             </div>
 
           </div>
+
+          {/* Right Section */}
+          <div className="d-flex align-items-center">
+
+            {/* Bell Icon */}
+            <Link className="me-3 d-flex align-items-center" to="/notifications" style={{ textDecoration: "none" }}>
+              <i className="fa-solid fa-bell fs-4 text-dark"></i>
+            </Link>
+
+            {/* Profile Dropdown */}
+            <div className="dropdown">
+              <div
+                className="fw-bold p-1 rounded-4 d-flex align-items-center"
+                style={{ cursor: "pointer" }}
+                data-bs-toggle="dropdown"
+              >
+                <i className="fa-solid fa-circle-user fs-2 text-dark"></i>
+              </div>
+
+              <ul className="dropdown-menu dropdown-menu-end">
+                <li>
+                  <Link className="dropdown-item" to="/patientprofile">
+                    Profile
+                  </Link>
+                </li>
+                <li>
+                  <Link className="dropdown-item" to="/changepassword">
+                    Change Password
+                  </Link>
+                </li>
+                <li><hr className="dropdown-divider" /></li>
+                <li>
+                  <Link className="dropdown-item" to="/">
+                    Logout
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+          </div>
+
         </div>
       </nav>
     </>

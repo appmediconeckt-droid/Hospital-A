@@ -64,7 +64,7 @@ export default function StaffList() {
   ];
 
   return (
-    <div className="container py-4">
+    <div className="p-4 py-4">
       <h3 className="mb-3 text-center text-md-start">Staff List & Work History</h3>
 
       <div className="card p-3 shadow-sm">

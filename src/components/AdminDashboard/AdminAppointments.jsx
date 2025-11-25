@@ -50,7 +50,7 @@ export default function AdminAppointments() {
   const data = appointmentData[selectedDoctor] || [];
 
   return (
-    <div className="container p-4">
+    <div className=" p-4">
       <h3 className="mb-3">Appointments Overview</h3>
 
       {/* Doctor Select */}

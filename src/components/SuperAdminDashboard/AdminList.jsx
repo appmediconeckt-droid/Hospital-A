@@ -1,48 +1,79 @@
-import React from "react";
-import { Link } from "react-router-dom";
+// AdminList.jsx
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import AdminAddModal from "./AdminAddModal";
 
 export default function AdminList() {
+  const navigate = useNavigate();
+  const [showModal, setShowModal] = useState(false);
+
   const admins = [
-    { id: 1, name: "Rohit Admin", email: "rohit@admin.com", phone: "9876543210", centers: 5, earning: 120000 },
-    { id: 2, name: "Neha Admin", email: "neha@admin.com", phone: "9001122334", centers: 3, earning: 89000 },
+    {
+      id: 1,
+      name: "Rohit Sharma",
+      phone: "9876543210",
+      type: "Single Center",
+      centers: [
+        { name: "Mumbai Clinic", doctors: 12, staff: 18 }
+      ]
+    },
+    {
+      id: 2,
+      name: "Sneha Patil",
+      phone: "9988776655",
+      type: "Multi Center",
+      centers: [
+        { name: "Pune Care", doctors: 9, staff: 14 },
+        { name: "Pimpri Clinic", doctors: 6, staff: 10 }
+      ]
+    },
   ];
 
   return (
-    <div className="container p-4">
-      <h3>Admin List</h3>
+    <div className="p-4">
 
-      <table className="table table-bordered mt-3">
+      <div className="d-flex justify-content-between mb-3">
+        <h3 className="fw-bold text-primary">All Admins</h3>
+
+        <button className="btn btn-primary" onClick={() => setShowModal(true)}>
+          + Add Admin
+        </button>
+      </div>
+
+      <table className="table table-bordered table-striped">
         <thead className="table-dark">
           <tr>
             <th>#</th>
-            <th>Name (Click to View)</th>
-            <th>Email</th>
+            <th>Name</th>
             <th>Phone</th>
-            <th>Total Centers</th>
-            <th>Total Earning</th>
+            <th>Type</th>
+            <th>Centers</th>
           </tr>
         </thead>
 
         <tbody>
-          {admins.map((a) => (
+          {admins.map((a, i) => (
             <tr key={a.id}>
-              <td>{a.id}</td>
+              <td>{i + 1}</td>
 
-              {/* 👉 Clickable Name */}
-              <td>
-                <Link to="/adminprofile" className="text-decoration-none">
-                  {a.name}
-                </Link>
+              {/* CLICKABLE NAME */}
+              <td
+                className="fw-bold text-primary"
+                style={{ cursor: "pointer" }}
+                onClick={() => navigate(`/admin/${a.id}`, { state: { admin: a } })}
+              >
+                {a.name}
               </td>
 
-              <td>{a.email}</td>
               <td>{a.phone}</td>
-              <td>{a.centers}</td>
-              <td>₹{a.earning.toLocaleString()}</td>
+              <td>{a.type}</td>
+              <td>{a.centers.length}</td>
             </tr>
           ))}
         </tbody>
       </table>
+
+      <AdminAddModal show={showModal} onHide={() => setShowModal(false)} />
     </div>
   );
 }
